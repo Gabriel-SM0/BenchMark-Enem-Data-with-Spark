@@ -1,5 +1,9 @@
 # ENEM Microdata with Apache Spark: Analysis & Performance Tuning
 
+**Description:** PySpark analysis and performance tuning benchmark on 3.24M ENEM 2025 exam records, measuring the impact of Parquet, shuffle partitions, broadcast joins (`LocalTableScan` vs. `ExistingRDD`), caching, and AQE.
+
+**Topics:** `pyspark` · `apache-spark` · `performance-tuning` · `data-engineering`
+
 > **Business question:** How do ENEM 2025 scores vary by school administrative type, school location (urban/rural) and state?
 > **Engineering question:** Which Spark choices (file format, shuffle partitions, join strategy, caching, AQE) change runtime the most?
 
