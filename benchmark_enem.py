@@ -18,9 +18,6 @@ from pyspark.sql import SparkSession, functions as F
 
 SCRIPT_START = time.perf_counter()
 
-print("Hello World");
-#Allways starts with a hello world
-
 CSV_PATH = sys.argv[1]
 PARQUET_PATH = "enem_parquet"
 RUNS = 3
@@ -155,9 +152,12 @@ REGIOES = {
     "Sudeste": ["ES", "MG", "RJ", "SP"],
     "Sul": ["PR", "RS", "SC"],
 }
-uf_regiao = spark.createDataFrame(
-    [(uf, r) for r, ufs in REGIOES.items() for uf in ufs], ["SG_UF_PROVA", "regiao"]
+# Build small lookup table via SQL VALUES (LocalTableScan in JVM) instead of
+# spark.createDataFrame(python_list) to avoid Python worker startup overhead (~8-9s on Windows).
+_uf_values = ",".join(
+    f"('{uf}','{r}')" for r, ufs in REGIOES.items() for uf in ufs
 )
+uf_regiao = spark.sql(f"SELECT * FROM VALUES {_uf_values} AS t(SG_UF_PROVA, regiao)")
 spark.conf.set("spark.sql.shuffle.partitions", "32")
 spark.conf.set("spark.sql.autoBroadcastJoinThreshold", "-1")
 

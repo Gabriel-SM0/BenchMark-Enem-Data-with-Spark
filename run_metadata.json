@@ -8,5 +8,5 @@
   "spark_version": "4.3.0",
   "driver_memory": "6g",
   "rows_after_cleaning": 3244348,
-  "total_runtime_seconds": 151.41
+  "total_runtime_seconds": 98.61
 }
