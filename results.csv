@@ -1,0 +1,12 @@
+experiment,median_seconds
+format | CSV,4.41
+format | Parquet,1.35
+groupBy | shuffle.partitions=200,2.32
+groupBy | shuffle.partitions=32,1.35
+groupBy | shuffle.partitions=8,1.21
+join | sort-merge,10.73
+join | broadcast,9.21
+3 queries | no cache,2.97
+3 queries | cache(),2.2
+"groupBy UF,LOC | AQE off",1.86
+"groupBy UF,LOC | AQE on",1.61

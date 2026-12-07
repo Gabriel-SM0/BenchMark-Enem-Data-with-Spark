@@ -1,0 +1,37 @@
+category,group,candidates,avg_score
+summary,total_candidates_with_all_scores,3244348,
+school_type,Not informed,1955863,536.7
+school_type,1 - Federal,68463,583.5
+school_type,2 - Estadual,961328,497.1
+school_type,3 - Municipal,6602,540.0
+school_type,4 - Privada,252092,610.5
+school_location,Not informed,1955863,536.7
+school_location,1 - Urbana,1225900,526.2
+school_location,2 - Rural,62585,483.3
+state_uf,SP,511757,557.9
+state_uf,DF,56633,556.8
+state_uf,SC,72924,555.8
+state_uf,MG,307991,553.6
+state_uf,RS,121437,552.7
+state_uf,ES,56380,548.9
+state_uf,RJ,221151,547.7
+state_uf,PR,132004,544.9
+state_uf,GO,109987,539.1
+state_uf,RN,81832,533.1
+state_uf,MS,37847,526.2
+state_uf,PB,100883,524.5
+state_uf,MT,47237,523.3
+state_uf,PE,191948,521.3
+state_uf,CE,206949,520.6
+state_uf,SE,56798,519.7
+state_uf,BA,284994,511.3
+state_uf,RR,8144,511.2
+state_uf,PI,85679,510.6
+state_uf,TO,24697,508.5
+state_uf,RO,29308,507.7
+state_uf,AC,17615,507.7
+state_uf,AL,67057,507.5
+state_uf,AP,21294,501.4
+state_uf,MA,143652,495.6
+state_uf,PA,188886,493.8
+state_uf,AM,59264,489.1

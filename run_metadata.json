@@ -1,0 +1,12 @@
+{
+  "os": "Windows-10-10.0.26300-SP0",
+  "cpu_model": "13th Gen Intel(R) Core(TM) i5-1334U",
+  "cpu_logical_cores": 12,
+  "ram_total_gb": 15.63,
+  "python_version": "3.11.9",
+  "java_version": "17.0.21.1",
+  "spark_version": "4.3.0",
+  "driver_memory": "6g",
+  "rows_after_cleaning": 3244348,
+  "total_runtime_seconds": 151.41
+}

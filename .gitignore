@@ -1,0 +1,17 @@
+# Local notes & guides
+How to.docx
+ANTIGRAVITY_GUIA.md
+
+# Large datasets & generated Parquet
+microdados_enem_2025/
+enem_parquet/
+
+# Python environment & cache
+.venv/
+__pycache__/
+*.pyc
+
+# Spark local artifacts
+spark-warehouse/
+metastore_db/
+derby.log
