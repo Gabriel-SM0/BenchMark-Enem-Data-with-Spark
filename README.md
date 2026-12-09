@@ -137,11 +137,22 @@ Creating the table with SQL `VALUES` (a `LocalTableScan`, evaluated entirely in 
 - **How a small DataFrame is created can dominate a query:** in PySpark, building a small table from a Python list (`createDataFrame`) added ~8.5 s per query on my Windows setup, hiding the benefit of the broadcast join. Creating it with SQL `VALUES` (`LocalTableScan`) removed it. `explain()` showed the difference (`ExistingRDD` vs `LocalTableScan`).
 - **Windows local Spark gotchas:** it needs Java 17, `winutils.exe` and `hadoop.dll` in `HADOOP_HOME\bin`, and `PYSPARK_PYTHON` set to the virtual environment's Python.
 - ## Spark UI observations
-Taken from the Spark UI (`localhost:4040`) at the end of a full benchmark run:
+Screenshots from the Spark UI (`localhost:4040`) at the end of a full run. (The Storage tab is empty because the benchmark releases cached data after each run.)
 
-- **Scale of the run:** 63 jobs, 121 stages and 54 SQL queries, with no failed queries or tasks (Jobs, Stages and SQL tabs).
-- **Executor health:** a single local executor with 12 cores ran 6,129 tasks and read ~7 GiB of input. GC time was ~2 s out of ~5 min of task time (Executors tab), so memory pressure was not a bottleneck with 6 GB of driver memory.
-- **Task counts per stage:** runs with the default 200 shuffle partitions show stages with `200/200` tasks that read only a few KiB of shuffle data (Stages tab), i.e. very small tasks, consistent with scheduling overhead dominating over useful work.
+### Same shuffle data: 200 tasks vs. 1 task (Stages tab)
+![Stages tab](pictures/Stage_for_all_jobs.png)
+
+The last six shuffle stages belong to experiment 5 (AQE off x3, then AQE on x3). All of them read the same ~109.7 KiB of shuffle data. With AQE off, the stage is split into `200/200` tasks (~0.2 s); with AQE on, it runs as a single `1/1` task (10-34 ms). This is consistent with AQE coalescing 200 tiny post-shuffle partitions into one, and with why the default 200 partitions is too many for this data size.
+
+### Two jobs per AQE query (SQL / DataFrame tab)
+![SQL tab](pictures/SQL_DataFrame.png)
+
+Queries 48-50 (AQE off) ran as one job each, while queries 51-53 (AQE on) ran as two jobs each (e.g. 57+58): with AQE, Spark first materializes the shuffle stage and then re-plans the rest of the query with real statistics. The run completed 54 queries with no failures.
+
+### Executor health (Executors tab)
+![Executors tab](pictures/Executors.png)
+
+A single local executor with 12 cores ran 6,129 tasks with no failures and read ~7 GiB of input. GC time was ~2 s out of ~5.0 min of cumulative task time, so memory pressure was not a bottleneck with 6 GB of driver memory.
 
 ## Limitations
 - Single machine, local mode, 3 repetitions per setting, no randomized order. The AQE difference (~10%) is within the run-to-run spread and should be read as an indication, not a conclusion; the larger effects (format, partitions, broadcast join, cache) were consistent across warm runs.
