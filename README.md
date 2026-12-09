@@ -1,8 +1,6 @@
 # ENEM Microdata with Apache Spark: Analysis & Performance Tuning
 
-**Description:** PySpark analysis and performance tuning benchmark on 3.24M ENEM 2025 exam records, measuring the impact of Parquet, shuffle partitions, broadcast joins (`LocalTableScan` vs. `ExistingRDD`), caching, and AQE.
-
-**Topics:** `pyspark` · `apache-spark` · `performance-tuning` · `data-engineering`
+**Description:** PySpark analysis and performance tuning benchmark on 3.24M ENEM 2025 records: Parquet, shuffle partitions, broadcast joins, caching and AQE.
 
 > **Business question:** How do ENEM 2025 scores vary by school administrative type, school location (urban/rural) and state?
 > **Engineering question:** Which Spark choices (file format, shuffle partitions, join strategy, caching, AQE) change runtime the most?
@@ -138,6 +136,12 @@ Creating the table with SQL `VALUES` (a `LocalTableScan`, evaluated entirely in 
 - **Broadcast join removed the shuffle and sort of the large table (1.67x):** the plans show it, and the broadcast join ran almost as fast as an aggregation with no join.
 - **How a small DataFrame is created can dominate a query:** in PySpark, building a small table from a Python list (`createDataFrame`) added ~8.5 s per query on my Windows setup, hiding the benefit of the broadcast join. Creating it with SQL `VALUES` (`LocalTableScan`) removed it. `explain()` showed the difference (`ExistingRDD` vs `LocalTableScan`).
 - **Windows local Spark gotchas:** it needs Java 17, `winutils.exe` and `hadoop.dll` in `HADOOP_HOME\bin`, and `PYSPARK_PYTHON` set to the virtual environment's Python.
+- ## Spark UI observations
+Taken from the Spark UI (`localhost:4040`) at the end of a full benchmark run:
+
+- **Scale of the run:** 63 jobs, 121 stages and 54 SQL queries, with no failed queries or tasks (Jobs, Stages and SQL tabs).
+- **Executor health:** a single local executor with 12 cores ran 6,129 tasks and read ~7 GiB of input. GC time was ~2 s out of ~5 min of task time (Executors tab), so memory pressure was not a bottleneck with 6 GB of driver memory.
+- **Task counts per stage:** runs with the default 200 shuffle partitions show stages with `200/200` tasks that read only a few KiB of shuffle data (Stages tab), i.e. very small tasks, consistent with scheduling overhead dominating over useful work.
 
 ## Limitations
 - Single machine, local mode, 3 repetitions per setting, no randomized order. The AQE difference (~10%) is within the run-to-run spread and should be read as an indication, not a conclusion; the larger effects (format, partitions, broadcast join, cache) were consistent across warm runs.
