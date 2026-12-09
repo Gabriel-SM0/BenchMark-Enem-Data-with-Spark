@@ -24,7 +24,7 @@ python benchmark_enem.py microdados_enem_2025/DADOS/RESULTADOS_2025.csv
 ### Windows notes
 - If you have several JDKs installed, run `.\run.ps1 "path\to\RESULTADOS_2025.csv"`. The script points `JAVA_HOME` to Java 17 for that session only, so the system default is untouched.
 - Local Spark on Windows needs Hadoop native binaries (`winutils.exe` and `hadoop.dll` in `HADOOP_HOME\bin`) and `PYSPARK_PYTHON` pointing to the virtual environment's Python (the script sets it).
-- A "Missing Python executable ... defaulting to SPARK_HOME" warning may appear at startup. The benchmark ran normally, and it uses only built-in Spark functions (no Python UDFs), so no Python workers are involved.
+- A "Missing Python executable ... defaulting to SPARK_HOME" warning may appear at startup. The benchmark ran normally: it uses only built-in Spark functions (no Python UDFs) and builds its small lookup table with SQL VALUES, so Python workers are not involved in query execution (see the join investigation below).
 
 ### Output files
 `results.csv` (timings), `business_results.csv` (analysis), `run_metadata.json` (machine and versions). `join_test.py` is a separate script for the join investigation.
